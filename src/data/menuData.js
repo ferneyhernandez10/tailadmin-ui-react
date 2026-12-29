@@ -1,0 +1,322 @@
+import user02 from "../image/user-02.jpg";
+import user03 from "../image/user-03.jpg";
+import user04 from "../image/user-04.jpg";
+import user05 from "../image/user-05.jpg";
+import flagUs from "../image/flag-us.svg";
+import flagSa from "../image/flag-sa.svg";
+import flagEs from "../image/flag-es.svg";
+import flagDe from "../image/flag-de.svg";
+
+export const menuGroups = [
+  {
+    title: "MENU",
+    items: [
+      {
+        id: "Dashboard",
+        label: "Dashboard",
+        icon: "dashboard",
+        children: [
+          ["ecommerce", "Ecommerce"],
+          ["analytics", "Analytics"],
+          ["marketing", "Marketing"],
+          ["crm", "CRM"],
+          ["stocks", "Stocks"],
+          ["saas", "SaaS"],
+          ["logistics", "Logistics"],
+          ["ai", "AI", true],
+          ["sales", "Sales", true],
+          ["finance", "Finance", true],
+        ],
+      },
+      {
+        id: "AI",
+        label: "AI Assistant",
+        icon: "ai",
+        badge: "New",
+        children: [
+          ["textGenerator", "Text Generator"],
+          ["imageGenerator", "Image Generator"],
+          ["codeGenerator", "Code Generator"],
+          ["videoGenerator", "Video Generator"],
+          ["aiSettings", "AI Settings", true],
+        ],
+      },
+      {
+        id: "E-commerce",
+        label: "E-commerce",
+        icon: "cart",
+        children: [
+          ["products", "Products"],
+          ["addProduct", "Add Product"],
+          ["billing", "Billing"],
+          ["invoices", "Invoices"],
+          ["singleInvoice", "Single Invoice"],
+          ["createInvoice", "Create Invoice"],
+          ["transactions", "Transactions"],
+          ["singleTransaction", "Single Transaction"],
+        ],
+      },
+      { id: "Calendar", label: "Calendar", icon: "calendar", page: "calendar" },
+      { id: "Profile", label: "User Profile", icon: "user", page: "profile" },
+      {
+        id: "Task",
+        label: "Task",
+        icon: "task",
+        children: [
+          ["taskList", "List"],
+          ["taskKanban", "Kanban"],
+        ],
+      },
+      {
+        id: "Forms",
+        label: "Forms",
+        icon: "forms",
+        children: [
+          ["formElements", "Form Elements"],
+          ["formLayout", "Form Layout"],
+        ],
+      },
+      {
+        id: "Tables",
+        label: "Tables",
+        icon: "table",
+        children: [
+          ["basicTables", "Basic Tables"],
+          ["dataTables", "Data Tables"],
+        ],
+      },
+      {
+        id: "Pages",
+        label: "Pages",
+        icon: "pages",
+        children: [
+          ["fileManager", "File Manager"],
+          ["pricingTables", "Pricing Tables"],
+          ["faq", "FAQ"],
+          ["api", "API Keys", true],
+          ["integrations", "Integrations", true],
+          ["blank", "Blank Page"],
+          ["page404", "404 Error"],
+          ["page500", "500 Error"],
+          ["page503", "503 Error"],
+          ["comingSoon", "Coming Soon"],
+          ["maintenance", "Maintenance"],
+          ["success", "Success"],
+        ],
+      },
+      {
+        id: "Layouts",
+        label: "Layouts",
+        icon: "layouts",
+        badge: "New",
+        children: [
+          ["layoutOne", "Layout One"],
+          ["layoutTwo", "Layout Two"],
+          ["layoutThree", "Layout Three"],
+          ["layoutFour", "Layout Four"],
+          ["layoutFive", "Layout Five"],
+          ["layoutSix", "Layout Six"],
+        ],
+      },
+    ],
+  },
+  {
+    title: "SUPPORT",
+    items: [
+      { id: "Chat", label: "Chat", icon: "chat", page: "chat" },
+      {
+        id: "Support",
+        label: "Support Ticket",
+        icon: "support",
+        badge: "New",
+        children: [
+          ["ticketLists", "Ticket List"],
+          ["ticketReply", "Ticket Reply"],
+        ],
+      },
+      {
+        id: "Email",
+        label: "Email",
+        icon: "email",
+        children: [
+          ["inbox", "Inbox"],
+          ["inboxDetails", "Details"],
+        ],
+      },
+    ],
+  },
+  {
+    title: "OTHERS",
+    items: [
+      {
+        id: "Charts",
+        label: "Charts",
+        icon: "chart",
+        children: [
+          ["lineChart", "Line Chart"],
+          ["barChart", "Bar Chart"],
+          ["pieChart", "Pie Chart"],
+          ["radarChart", "Radar Chart"],
+          ["radialChart", "Radial Chart"],
+        ],
+      },
+      {
+        id: "Maps",
+        label: "Maps",
+        icon: "map",
+        badge: "New",
+        children: [
+          ["maps", "Map"],
+          ["vectorMap", "Vector Map"],
+        ],
+      },
+      {
+        id: "UiElements",
+        label: "UI Elements",
+        icon: "ui",
+        children: [
+          ["alerts", "Alerts"],
+          ["avatars", "Avatars"],
+          ["badge", "Badge"],
+          ["breadcrumb", "Breadcrumb"],
+          ["buttons", "Buttons"],
+          ["buttonsGroup", "Buttons Group"],
+          ["cards", "Cards"],
+          ["carousel", "Carousel"],
+          ["dropdowns", "Dropdowns"],
+          ["images", "Images"],
+          ["links", "Links"],
+          ["list", "List"],
+          ["modals", "Modals"],
+          ["notifications", "Notifications"],
+          ["pagination", "Pagination"],
+          ["popovers", "Popovers"],
+          ["progress", "Progress Bars"],
+          ["ribbons", "Ribbons"],
+          ["spinners", "Spinners"],
+          ["tabs", "Tabs"],
+          ["tooltips", "Tooltips"],
+          ["videos", "Videos"],
+        ],
+      },
+      {
+        id: "Authentication",
+        label: "Authentication",
+        icon: "auth",
+        children: [
+          ["signin", "Sign In"],
+          ["signup", "Sign Up"],
+          ["resetPassword", "Reset Password"],
+          ["twoStepVerification", "Two Step Verification"],
+        ],
+      },
+    ],
+  },
+];
+
+export const languages = [
+  {
+    code: "en",
+    name: "English",
+    flag: flagUs,
+  },
+  {
+    code: "ar",
+    name: "Arabic (Saudi)",
+    flag: flagSa,
+    badge: "RTL",
+  },
+  {
+    code: "es",
+    name: "Español",
+    flag: flagEs,
+  },
+  {
+    code: "de",
+    name: "Deutsch",
+    flag: flagDe,
+  },
+];
+
+export const notifications = [
+  {
+    id: 1,
+    user: "Terry Franci",
+    avatar: user02,
+    message: "requests permission to change",
+    project: "Project - Nganter App",
+    category: "Project",
+    time: "5 min ago",
+    status: "success",
+  },
+  {
+    id: 2,
+    user: "Alena Franci",
+    avatar: user03,
+    message: "requests permission to change",
+    project: "Project - Nganter App",
+    category: "Project",
+    time: "8 min ago",
+    status: "success",
+  },
+  {
+    id: 3,
+    user: "Jocelyn Kenter",
+    avatar: user04,
+    message: "requests permission to change",
+    project: "Project - Nganter App",
+    category: "Project",
+    time: "15 min ago",
+    status: "success",
+  },
+  {
+    id: 4,
+    user: "Brandon Philips",
+    avatar: user05,
+    message: "requests permission to change",
+    project: "Project - Nganter App",
+    category: "Project",
+    time: "1 hr ago",
+    status: "error",
+  },
+  {
+    id: 5,
+    user: "Terry Franci",
+    avatar: user02,
+    message: "requests permission to change",
+    project: "Project - Nganter App",
+    category: "Project",
+    time: "5 min ago",
+    status: "success",
+  },
+  {
+    id: 6,
+    user: "Alena Franci",
+    avatar: user03,
+    message: "requests permission to change",
+    project: "Project - Nganter App",
+    category: "Project",
+    time: "8 min ago",
+    status: "success",
+  },
+  {
+    id: 7,
+    user: "Jocelyn Kenter",
+    avatar: user04,
+    message: "requests permission to change",
+    project: "Project - Nganter App",
+    category: "Project",
+    time: "15 min ago",
+    status: "success",
+  },
+  {
+    id: 8,
+    user: "Brandon Philips",
+    avatar: user05,
+    message: "requests permission to change",
+    project: "Project - Nganter App",
+    category: "Project",
+    time: "1 hr ago",
+    status: "error",
+  },
+];

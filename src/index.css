@@ -1,0 +1,592 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-outfit;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #e5e7eb;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #d1d5db;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #344054;
+}
+
+.custom-scrollbar::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Custom styles for Flatpickr (Estilos personalizados para Flatpickr) */
+.flatpickr-calendar {
+  margin-top: 8px !important;
+  border-radius: 12px !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-color: var(--color-gray-50, #f9fafb) !important;
+  background-color: #ffffff;
+  padding: 20px !important;
+  color: #6b7280 !important;
+}
+
+/* Calendar in dark mode (Calendario en modo oscuro) */
+.dark .flatpickr-calendar,
+.dark .flatpickr-calendar.open,
+.dark .flatpickr-calendar.inline {
+  border: 1px solid #1d2939 !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-color: #1d2939 !important;
+  box-shadow: none !important;
+  background-color: #1a2231 !important;
+  color: #98a2b3 !important;
+}
+
+@media (width >= 375px) {
+  .flatpickr-calendar {
+    width: auto !important;
+  }
+}
+
+/* Specific adjustment for mobile mode (screens of 525px or less) (Ajuste específico para modo móvil (pantallas de 525px o menos)) */
+@media screen and (max-width: 525px) {
+  .flatpickr-calendar.static {
+    margin-right: -60px !important;
+  }
+}
+
+.flatpickr-calendar.static.open {
+  z-index: 999;
+  display: block;
+}
+
+.flatpickr-calendar.animate.open {
+  -webkit-animation: fpFadeInDown 300ms cubic-bezier(.23, 1, .32, 1);
+  animation: fpFadeInDown 300ms cubic-bezier(.23, 1, .32, 1);
+}
+
+.flatpickr-calendar.static {
+  right: 0px;
+  position: absolute;
+  top: 42px !important;
+}
+
+.flatpickr-calendar.open {
+  display: inline-block;
+  z-index: 99999;
+}
+
+.flatpickr-calendar.open, 
+.flatpickr-calendar.inline {
+  opacity: 1;
+  max-height: 640px;
+  visibility: visible;
+}
+
+.flatpickr-calendar.animate.open {
+  -webkit-animation: fpFadeInDown 300ms cubic-bezier(.23, 1, .32, 1);
+  animation: fpFadeInDown 300ms cubic-bezier(.23, 1, .32, 1);
+}
+
+.flatpickr-months .flatpickr-prev-month, 
+.flatpickr-months .flatpickr-next-month {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  text-decoration: none;
+  cursor: pointer;
+  position: absolute;
+  top: 28px !important;
+  bottom: 312px !important; 
+  height: 34px !important; 
+  padding: 0px !important; 
+  z-index: 3 !important; 
+  color: rgba(0, 0, 0, 0.9);
+  fill: rgba(0, 0, 0, 0.9);
+}
+
+.flatpickr-months .flatpickr-prev-month.flatpickr-prev-month, 
+.flatpickr-months .flatpickr-next-month.flatpickr-prev-month {
+  left: 28px !important;
+}
+
+.flatpickr-months .flatpickr-prev-month.flatpickr-next-month, 
+.flatpickr-months .flatpickr-next-month.flatpickr-next-month {
+  right: 28px !important;
+}
+
+.flatpickr-months .flatpickr-prev-month:hover svg, 
+.flatpickr-months .flatpickr-next-month:hover svg {
+  fill: #959ea9 !important; 
+}
+
+.flatpickr-current-month {
+  font-size: 135%;
+  font-weight: 300;
+  color: inherit;
+  position: absolute;
+  width: 75%;
+  left: 12.5%;
+  padding: 7.48px 0 0 0;
+  line-height: 1 !important;
+  height: 34px;
+  display: inline-block;
+  text-align: center;
+  transform: translate3d(0, 0, 0);
+}
+
+.flatpickr-current-month span.cur-month {
+  font-family: inherit;
+  font-weight: 500 !important;
+  color: inherit;
+  display: inline-block;
+  margin-left: 5.895px !important;
+  padding: 0;
+}
+
+.flatpickr-current-month .cur-month, 
+.flatpickr-current-month input.cur-year {
+  height: auto !important;
+  padding-top: 0px !important;
+  font-size: 18px !important;
+  line-height: 28px !important;
+  font-weight: 500px !important; 
+  color: var(--color-gray-800, #1d2939) !important;
+}
+
+/* Name of the month and year (Nombre del mes y año) */
+.flatpickr-current-month .cur-month,
+.flatpickr-current-month input.cur-year {
+  height: auto !important;
+  padding-top: 0 !important;
+  font-size: 18px !important;
+  line-height: 28px !important;
+  font-weight: 500 !important;
+  color: var(--color-gray-800, #1d2939) !important;
+}
+
+/* Field of the Year (Campo del año) */
+.flatpickr-current-month input.cur-year {
+  background: transparent !important;
+  box-sizing: border-box;
+  color: var(--color-gray-800, #1d2939) !important;
+  cursor: text;
+  padding: 0 0 0 0.5ch !important;
+  margin: 0;
+  display: inline-block;
+  font-size: 18px !important;
+  font-family: inherit;
+  font-weight: 500 !important;
+  line-height: 28px !important;
+  height: auto !important;
+  border: 0;
+  border-radius: 0;
+  vertical-align: initial;
+  appearance: textfield;
+  -webkit-appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* Numeric field container (Contenedor del campo numérico) */
+.flatpickr-current-month .numInputWrapper {
+  display: inline-block;
+  width: 65px;
+}
+
+.flatpickr-current-month .numInputWrapper input {
+  width: 100%;
+}
+
+/* Calendar inner container (Contenedor interior del calendario) */
+.flatpickr-innerContainer {
+  display: flex;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Container for weeks and days (Contenedor de semanas y días) */
+.flatpickr-rContainer {
+  display: inline-block;
+  padding: 0;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Days of the week heading (Encabezado de los días de la semana) */
+.flatpickr-weekdays {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  height: auto;
+  margin-top: 24px;
+  margin-bottom: 16px;
+  background: transparent;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Distribution of the names of the days (Distribución de los nombres de los días) */
+.flatpickr-weekdays .flatpickr-weekdaycontainer {
+  display: flex;
+  flex: 1;
+  width: 100%;
+}
+
+/* Each day name (Cada nombre de día) */
+.flatpickr-weekday {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-gray-500, #667085);
+  text-align: center;
+  line-height: 28px;
+}
+
+/* Date container (Contenedor de las fechas) */
+.flatpickr-days {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Distribution of calendar days (Distribución de los días del calendario) */
+.flatpickr-day {
+  box-sizing: border-box;
+}
+
+
+/* Cell container (Contenedor de las celdas) */
+.dayContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-content: flex-start;
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  padding: 0;
+  outline: 0;
+  text-align: center;
+  box-sizing: border-box;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+span.flatpickr-weekday,
+.flatpickr-weekday {
+  font-size: 14px !important;
+  line-height: 20px !important;
+  font-weight: 500 !important;
+  color: var(--color-gray-500, #667085) !important;
+  cursor: default;
+  background: transparent;
+  margin: 0;
+  text-align: center;
+  display: block;
+  flex: 1;
+}
+
+.flatpickr-day {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+  line-height: 20px !important;
+  font-weight: 500 !important;
+  color: var(--color-gray-800, #1d2939) !important;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 150px;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 14.2857143%;
+  flex-basis: 14.2857143%;
+  max-width: 39px;
+  height: 39px;
+  margin: 0;
+  position: relative;
+  text-align: center;
+}
+
+.rangeMode .flatpickr-day {
+  margin-top: 1px;
+}
+
+/* Days from other months (Previous / Next) (Días de otros meses (Anterior / Siguiente)) */
+
+.flatpickr-day.nextMonthDay,
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.flatpickr-disabled,
+.flatpickr-day.notAllowed {
+  color: var(--color-gray-400, #98a2b3) !important;
+  background: transparent;
+  border-color: transparent;
+  cursor: default;
+}
+
+/* Today (Día de hoy (Today)) */
+
+.flatpickr-day.today {
+  border-color: #959ea9;
+}
+
+/* Selected days or range endpoints (Start / End Range) (Días seleccionados o extremos del rango (Start / End Range)) */
+
+.flatpickr-day.selected, 
+.flatpickr-day.startRange, 
+.flatpickr-day.endRange, 
+.flatpickr-day.selected.inRange, 
+.flatpickr-day.startRange.inRange, 
+.flatpickr-day.endRange.inRange, 
+.flatpickr-day.selected:focus, 
+.flatpickr-day.startRange:focus, 
+.flatpickr-day.endRange:focus, 
+.flatpickr-day.selected:hover, 
+.flatpickr-day.startRange:hover, 
+.flatpickr-day.endRange:hover, 
+.flatpickr-day.selected.prevMonthDay, 
+.flatpickr-day.startRange.prevMonthDay, 
+.flatpickr-day.endRange.prevMonthDay, 
+.flatpickr-day.selected.nextMonthDay, 
+.flatpickr-day.startRange.nextMonthDay, 
+.flatpickr-day.endRange.nextMonthDay {
+  background: #465fff !important;
+  background-color: var(--color-brand-500, #465fff) !important;
+  border-color: var(--color-brand-500, #465fff) !important;
+  color: var(--color-white, #ffffff) !important;
+  box-shadow: none !important;
+}
+
+/* Rounded edges for the start and end of the range (Bordes redondeados para el inicio y fin del rango) */
+
+.flatpickr-day.selected.startRange,
+.flatpickr-day.startRange.startRange,
+.flatpickr-day.endRange.startRange {
+  border-radius: 50px 0 0 50px !important;
+}
+
+.flatpickr-day.selected.endRange,
+.flatpickr-day.startRange.endRange,
+.flatpickr-day.endRange.endRange {
+  border-radius: 0 50px 50px 0 !important;
+}
+
+/* Days within the range (inRange) and Hover / Focus states (Días dentro del rango (inRange) y Estados Hover / Focus) */
+
+.flatpickr-day.inRange {
+  background: var(--color-gray-50, #f9fafb) !important;
+  border-color: var(--color-gray-50, #f9fafb) !important;
+  border-radius: 0 !important;
+  box-shadow: -5px 0 0 #f9fafb, 5px 0 0 #f9fafb !important;
+}
+
+.flatpickr-day:hover,
+.flatpickr-day:focus {
+  background-color: var(--color-gray-50, #f9fafb) !important;
+  border-color: var(--color-gray-50, #f9fafb) !important;
+  cursor: pointer;
+  outline: 0;
+}
+
+/* Intermediate days (inRange) in dark mode (Días intermedios (inRange) en modo oscuro) */
+.dark .flatpickr-day.inRange {
+  background: #243044 !important;
+  border-color: #243044 !important;
+  box-shadow: -5px 0 0 #243044, 5px 0 0 #243044 !important;
+}
+
+/* Text for the days of the month in dark mode (Texto de los días del mes en modo oscuro) */
+.dark .flatpickr-day {
+  color: #e2e8f0 !important;
+}
+
+/* Days outside the current month or disabled in dark mode (Días fuera de mes o deshabilitados en modo oscuro) */
+.dark .flatpickr-day.nextMonthDay,
+.dark .flatpickr-day.prevMonthDay,
+.dark .flatpickr-day.flatpickr-disabled {
+  color: #64748b !important;
+}
+
+/* Month and year in the header in dark mode (Mes y año en la cabecera en modo oscuro) */
+.dark .flatpickr-current-month .cur-month, 
+.dark .flatpickr-current-month input.cur-year,
+.dark .flatpickr-weekday {
+  color: #f8fafc !important;
+}
+
+/* Navigation buttons (arrows) in dark mode (Botones de navegación (flechas) en modo oscuro) */
+.dark .flatpickr-months .flatpickr-prev-month, 
+.dark .flatpickr-months .flatpickr-next-month {
+  color: #f8fafc !important;
+  fill: #f8fafc !important;
+}
+
+/* Remove the top arrow from the Flatpickr calendar (Eliminar la flecha superior del calendario Flatpickr) */
+.flatpickr-calendar::before,
+.flatpickr-calendar::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* ==========================================================
+   1. Tooltip core styles and transitions (Estilos principales y transiciones del Tooltip)
+   ================================================---------- */
+.apexcharts-tooltip.apexcharts-theme-light {
+  border-radius: 8px !important;
+  border-color: var(--color-gray-200, #e4e7ec) !important;
+  background-color: #ffffff !important;
+  box-shadow: 0px 1px 3px 0px rgba(16, 24, 40, 0.1), 0px 1px 2px 0px rgba(16, 24, 40, 0.06) !important;
+  padding: 12px !important;
+  color: #0f172a !important;
+  font-family: "Outfit", sans-serif !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important; /* Añadido desde tus reglas */
+}
+
+/* Smooth transitions when the tooltip is activated and positioned (Transiciones fluidas cuando el tooltip se activa y posiciona) */
+.apexcharts-tooltip.apexcharts-active {
+  opacity: 1 !important;
+  transition: opacity 0.12s ease !important;
+}
+
+.apexcharts-tooltip.apexcharts-active[data-positioned="true"] {
+  transition: opacity 0.12s ease, left 0.16s ease-out, top 0.16s ease-out !important;
+}
+
+/* ==========================================================
+   2. Internal styles: Tooltip title (Estilos internos: Título del Tooltip)
+   ================================================---------- */
+.apexcharts-tooltip.apexcharts-theme-light .apexcharts-tooltip-title {
+  font-family: "Outfit", sans-serif !important;
+  font-size: 10px !important;
+  line-height: 16px !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  border-bottom: none !important;
+  margin-bottom: 0px !important;
+  padding: 0px !important;
+  color: var(--color-gray-800, #1d2939) !important;
+}
+
+/* ==========================================================
+   3. Internal styles: Series groups (Estilos internos: Grupos de series)
+   ================================================---------- */
+.apexcharts-tooltip.apexcharts-theme-light .apexcharts-tooltip-series-group {
+  font-family: "Outfit", sans-serif !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0px !important;
+  gap: 8px !important;
+}
+
+.apexcharts-tooltip.apexcharts-theme-light .apexcharts-tooltip-series-group:last-child {
+  padding-bottom: 0px !important;
+}
+
+/* Percentage color in dark mode (Color del porcentaje en modo oscuro) */
+.dark #chartTwo .apexcharts-datalabels-group .apexcharts-text {
+  fill: rgb(255 255 255 / 90%) !important;
+}
+
+/* Map regions in dark mode (Regiones del mapa en modo oscuro) */
+.dark .jvm-region.jvm-element {
+  fill: var(--color-gray-700, #344054) !important;
+}
+
+/* Hover effect for regions in dark mode (Hover de las regiones en modo oscuro) */
+@media (hover: hover) {
+  .dark .jvm-region.jvm-element:hover {
+    fill: var(--color-brand-500, #465fff) !important;
+  }
+}
+
+.apexcharts-tooltip.apexcharts-theme-light {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.apexcharts-tooltip.apexcharts-theme-light .apexcharts-tooltip-arrow {
+  display: none !important;
+}
+
+/* Tooltip container (Contenedor del tooltip) */
+#analyticsChart .apexcharts-tooltip {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+/* Point when the box is on the left (Punta cuando el recuadro está a la izquierda) */
+#analyticsChart .analytics-tooltip-card.arrow-right::after {
+  content: "";
+  position: absolute;
+
+  top: 50%;
+  right: -8px;
+
+  transform: translateY(-50%);
+
+  width: 0;
+  height: 0;
+
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 8px solid #FFFFFF;
+}
+
+/* Point when the box is on the right (Punta cuando el recuadro está a la derecha) */
+#analyticsChart .analytics-tooltip-card.arrow-left::before {
+  content: "";
+  position: absolute;
+
+  top: 50%;
+  left: -8px;
+
+  transform: translateY(-50%);
+
+  width: 0;
+  height: 0;
+
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-right: 8px solid #FFFFFF;
+}
+
+/* (Modo oscuro) */
+.dark #analyticsChart .analytics-tooltip-card.arrow-right::after {
+  border-left-color: #101828;
+}
+
+.dark #analyticsChart .analytics-tooltip-card.arrow-left::before {
+  border-right-color: #101828;
+}
